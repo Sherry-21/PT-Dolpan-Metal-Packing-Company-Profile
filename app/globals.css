@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --golden: #D4AF37;
+  --golden-light: #E8D5B7;
+  --golden-dark: #AA8C2C;
+  --cream: #F5F3EF;
+  --light-gray: #E0E0E0;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: #ffffff;
+  --color-foreground: #1a1a1a;
+  --color-golden: #D4AF37;
+  --color-golden-light: #E8D5B7;
+  --color-golden-dark: #AA8C2C;
+  --color-cream: #F5F3EF;
+  --color-light-gray: #E0E0E0;
+}
+
+@layer base {
+  body {
+    background-color: rgb(255 255 255);
+    color: rgb(26 26 26);
+    font-family: var(--font-sans);
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
