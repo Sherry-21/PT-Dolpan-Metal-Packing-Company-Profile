@@ -55,7 +55,7 @@ const cardVariants = {
 
 export default function VisionMissionSection() {
   return (
-    <section className="bg-white py-18 md:py-32">
+    <section id="layanan-kami" className="bg-white py-18 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mb-12 text-center md:mb-20">
           <p className="section-kicker mb-4">

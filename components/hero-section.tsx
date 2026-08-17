@@ -13,6 +13,13 @@ export default function HeroSection() {
   const [shouldUseVideo, setShouldUseVideo] = useState(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
 
+  const scrollToServices = () => {
+    const section = document.getElementById('layanan-kami');
+    if (!section) return;
+
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const markVideoReady = () => {
     setIsVideoReady(true);
     if (videoReadyFallbackRef.current) {
@@ -199,7 +206,10 @@ export default function HeroSection() {
           Penyedia solusi untuk kemasan berbahan logam
         </p>
 
-        <button className="rounded-full bg-yellow-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-yellow-700 md:px-8 md:py-4">
+        <button
+          onClick={scrollToServices}
+          className="rounded-full bg-yellow-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-yellow-700 md:px-8 md:py-4"
+        >
           Mulai dari sini
         </button>
       </div>
