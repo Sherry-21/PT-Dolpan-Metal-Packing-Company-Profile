@@ -1,15 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
-
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/product', label: 'Product' },
-  { href: '/transactionFlow', label: 'Transaction Flow' },
-];
+import { navLinks } from '@/lib/constants';
 
 export default function Navbar() {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -37,8 +32,18 @@ export default function Navbar() {
         }`}
       >
         <div className="flex items-center justify-between px-4 py-3.5 md:px-6 lg:px-8">
-          <div className="bg-linear-to-r from-yellow-400 to-yellow-600 bg-clip-text text-lg font-bold text-transparent whitespace-nowrap lg:text-xl">
-            Dolpan Indonesia
+          <div className="flex items-center gap-2">
+            <Image
+              src="/image/logo.png"
+              alt="PT Dolpan logo"
+              width={30}
+              height={30}
+              className="h-7 w-7 object-contain"
+              priority
+            />
+            <div className="nav-brand text-yellow-600">
+              PT. Dolpan Indonesia
+            </div>
           </div>
 
           <div className="hidden items-center gap-6 lg:flex xl:gap-8">
@@ -46,16 +51,25 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-gray-700 transition hover:text-yellow-600"
+                className="text-[0.95rem] font-medium text-gray-700 transition hover:text-yellow-600"
               >
                 {link.label}
               </Link>
             ))}
           </div>
 
-          <button className="hidden rounded-2xl bg-yellow-600 px-5 py-2 text-base font-medium text-white transition hover:bg-yellow-700 lg:block">
-            Konsultasi Gratis
-          </button>
+          <button
+              type="button"
+              onClick={() =>
+                window.open(
+                  "https://wa.me/6285219990809?text=Halo, saya ingin konsultasi gratis terkait produk kalian",
+                  "_blank"
+                )
+              }
+              className="hidden rounded-2xl bg-yellow-600 px-5 py-2 text-[0.95rem] font-medium text-white transition hover:bg-yellow-700 lg:block"
+            >
+              Konsultasi Gratis
+            </button>
 
           <button
             type="button"
@@ -78,13 +92,21 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="rounded-lg px-2 py-3 text-sm font-medium text-gray-700 transition hover:bg-yellow-50 hover:text-yellow-600"
+                className="rounded-lg px-2 py-3 text-[0.95rem] font-medium text-gray-700 transition hover:bg-yellow-50 hover:text-yellow-600"
               >
                 {link.label}
               </Link>
             ))}
 
-            <button className="mt-3 rounded-full bg-yellow-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-yellow-700">
+            <button
+              onClick={() =>
+                window.open(
+                  "https://wa.me/6285219990809?text=Halo, saya ingin konsultasi gratis terkait produk kalian",
+                  "_blank"
+                )
+              }
+              className="mt-3 rounded-full bg-yellow-600 px-5 py-3 text-[0.95rem] font-semibold text-white transition hover:bg-yellow-700"
+            >
               Konsultasi Gratis
             </button>
           </div>

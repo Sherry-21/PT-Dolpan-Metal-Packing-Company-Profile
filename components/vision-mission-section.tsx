@@ -58,15 +58,15 @@ export default function VisionMissionSection() {
     <section className="bg-white py-18 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mb-12 text-center md:mb-20">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-yellow-600">
+          <p className="section-kicker mb-4">
             Layanan Kami
           </p>
 
-          <h2 className="mb-5 text-3xl font-bold text-gray-900 sm:text-4xl md:mb-6 lg:text-5xl">
+          <h2 className="section-title mb-5 md:mb-6">
             Apa Yang Kami Kerjakan
           </h2>
 
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-gray-600 md:text-lg">
+          <p className="section-copy mx-auto max-w-2xl">
             Menyediakan solusi industri berkualitas tinggi dengan presisi,
             keandalan, dan inovasi untuk memenuhi kebutuhan pelanggan.
           </p>
@@ -83,17 +83,17 @@ export default function VisionMissionSection() {
             <motion.div
               key={title}
               variants={cardVariants}
-              className="group rounded-lg border border-gray-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-xl md:p-7 lg:p-10"
+              className="group rounded-lg border border-gray-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-xl md:p-7 lg:p-9"
             >
               <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-100 text-yellow-700 transition md:mb-8 md:h-16 md:w-16">
                 <Icon size={28} />
               </div>
 
-              <h3 className="mb-3 text-xl font-bold text-gray-900 md:mb-4 lg:text-2xl">
+              <h3 className="card-title mb-3 md:mb-4">
                 {title}
               </h3>
 
-              <p className="text-sm leading-relaxed text-gray-600 md:text-base">
+              <p className="card-copy">
                 {description}
               </p>
             </motion.div>

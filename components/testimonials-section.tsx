@@ -44,15 +44,13 @@ export default function TestimonialsSection() {
     <section className="bg-white py-18 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-6">
         <div className="mb-12 text-center md:mb-16">
-          <span className="font-semibold uppercase tracking-wider text-yellow-600">
-            Testimoni
-          </span>
+          <span className="section-kicker text-[0.8rem]">Testimoni</span>
 
-          <h2 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 text-[1.9rem] font-bold tracking-[-0.03em] text-slate-900 sm:text-[2.25rem] lg:text-[2.8rem]">
             Apa Kata Pelanggan Kami
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 md:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-[1rem] leading-relaxed text-slate-600 md:text-[1.05rem]">
             Kepercayaan pelanggan adalah motivasi kami untuk terus memberikan
             produk dan layanan terbaik.
           </p>
@@ -74,17 +72,17 @@ export default function TestimonialsSection() {
               }}
             >
               <div className="flex h-full flex-col p-5 md:p-7">
-                <div className="mb-3 text-lg tracking-wide text-yellow-500 md:mb-4 md:text-xl">
+                <div className="mb-3 text-[0.8rem] tracking-wide text-yellow-500 md:mb-4 md:text-sm">
                   ★★★★★
                 </div>
 
-                <h3 className="text-lg font-bold text-slate-900 md:text-xl">
+                <h3 className="text-[1.1rem] font-bold tracking-[-0.02em] text-slate-900 md:text-[1.15rem]">
                   {item.name}
                 </h3>
 
                 <p className="mt-1 text-sm text-gray-500">{item.role}</p>
 
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                <p className="mt-3 text-[0.98rem] leading-relaxed text-slate-600 md:text-[1rem]">
                   {item.testimonial}
                 </p>
               </div>

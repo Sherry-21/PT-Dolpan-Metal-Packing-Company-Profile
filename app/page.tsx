@@ -12,7 +12,7 @@ export default function Home() {
       <HeroSection />
       <VisionMissionSection />
       <ProductsSection />
-      <TestimonialsSection />
+      {/* <TestimonialsSection /> */}
       <ContactSection />
     </main>
   );

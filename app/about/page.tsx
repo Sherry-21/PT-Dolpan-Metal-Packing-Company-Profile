@@ -5,12 +5,12 @@ const companyValues = [
   {
     title: "Integritas",
     description:
-      "Menjunjung tinggi kejujuran, transparansi, dan profesionalisme dalam setiap aktivitas bisnis.",
+      "Jujur dapat dipercaya, membangun bisnis sesuai standarisasi regulasi dan menjaga marwah reputasi yang baik",
   },
   {
     title: "Inovasi",
     description:
-      "Terus berkembang melalui ide, teknologi, dan solusi yang memberikan nilai tambah.",
+      "Proses yang iteratif (berkelanjutan), memberikan pelayanan yang optimal serta bersaing dengan sehat",
   },
   {
     title: "Kolaborasi",
@@ -33,31 +33,41 @@ const focusAreas = [
   {
     label: "Business Philosophy",
     title: "Filosofi Bisnis",
-    image: "/about/business-philosophy.jpg",
+    image: "/image/filosofi.png",
     description:
       "Kami percaya keberhasilan bisnis tidak hanya diukur dari keuntungan, tetapi juga dari kemampuan menciptakan nilai, membangun kepercayaan, dan memberi dampak positif.",
   },
   {
     label: "Team Spirit",
     title: "Semangat Tim",
-    image: "/about/team-spirit.jpg",
+    image: "/image/semangat.png",
     description:
       "Kekuatan perusahaan berasal dari kolaborasi, komunikasi terbuka, dan semangat untuk tumbuh bersama dalam lingkungan kerja yang profesional.",
   },
   {
     label: "Responsibility",
     title: "Konsep & Tanggung Jawab",
-    image: "/about/responsibility.jpg",
+    image: "/image/tanggung.png",
     description:
       "Setiap keputusan diambil dengan mempertimbangkan pelanggan, mitra, karyawan, lingkungan, serta manfaat jangka panjang.",
   },
 ];
 
+const visionItems = [
+  "Menjadi perusahaan terdepan.",
+  "Menghadirkan inovasi yang berkelanjutan.",
+  "Menjadi mitra yang terpercaya.",
+  "Berorientasi pada kepuasan pelanggan.",
+]
+
 const missionItems = [
-  "Memberikan pelayanan terbaik kepada pelanggan.",
-  "Mengembangkan inovasi yang berkelanjutan.",
-  "Membangun budaya kerja profesional dan kolaboratif.",
-  "Menjadi mitra terpercaya bagi seluruh stakeholder.",
+  "Berbasis di indonesia, menjangkau pasar global.",
+  "Teknik bersaing yang sehat.",
+  "Kualitas unggul.",
+  "Pelayanan yang komprehensif dan berkelanjutan.",
+  "Bertujuan menciptakan merek produk kemasan logam berstandar internasional.",
+  "Dapat menjadi teladan.",
+  "Memimpin pengembangan industri global yang berkualitas.",
 ];
 
 export default function AboutPage() {
@@ -66,14 +76,14 @@ export default function AboutPage() {
       <section className="bg-slate-900 py-24 md:py-26 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 text-center md:px-8">
           <span className="inline-block rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-2 text-sm font-medium text-yellow-400">
-            ABOUT COMPANY
+            TENTANG PERUSAHAAN
           </span>
 
-          <h1 className="mt-8 text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
-            Building The Future With Innovation
+          <h1 className="page-hero-title mt-8 text-white">
+            Membangun Masa Depan Melalui Inovasi
           </h1>
 
-          <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-300">
+          <p className="page-hero-copy mx-auto mt-6 max-w-3xl">
             Kami berkomitmen menghadirkan solusi terbaik melalui inovasi,
             kolaborasi, dan pelayanan berkualitas untuk menciptakan nilai
             berkelanjutan bagi pelanggan, mitra, dan masyarakat.
@@ -85,50 +95,51 @@ export default function AboutPage() {
       <section className="flex min-h-screen items-center py-14 md:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
           <div className="mx-auto max-w-4xl text-center">
-            <span className="text-sm font-semibold uppercase tracking-wider text-yellow-600">
+            <span className="section-kicker">
               Vision & Mission
             </span>
 
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl lg:text-[2.6rem]">
+            <h2 className="section-title mt-3">
               Arah dan Tujuan Perusahaan
             </h2>
 
-            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-slate-600 md:text-lg">
-              Kami membangun perusahaan yang terpercaya, adaptif, dan berorientasi
-              pada kualitas agar setiap solusi yang diberikan mampu menjawab
-              kebutuhan industri secara berkelanjutan.
+            <p className="section-copy mx-auto mt-5 max-w-3xl">
+              Mencetak kemasan logam berkualitas tinggi, Menjalin hubungan kerjsama secara global, menjaga kualitas nilai produksi, pengembangan instri ramah lingkungan, mendorong pelanggan untuk mengembangkan merek sehingga tercipta kerjasama yang saling menguntungkan antara kedua belah pihak dan atau win-win solution.
             </p>
           </div>
 
           <div className="mt-10 grid gap-6 lg:mt-12 lg:grid-cols-2 lg:gap-8">
             <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm lg:p-8">
-              <span className="text-sm font-medium text-yellow-600">
+              <span className="section-kicker text-yellow-600">
                 Vision
               </span>
 
-              <h3 className="mt-3 text-2xl font-bold text-slate-900 lg:text-[1.7rem]">
+              <h3 className="card-title mt-3">
                 Visi
               </h3>
 
-              <p className="mt-4 text-base leading-relaxed text-slate-600 md:text-lg">
-                Menjadi perusahaan terpercaya yang mampu memberikan solusi
-                inovatif, berkelanjutan, dan bernilai tinggi bagi seluruh
-                stakeholder.
-              </p>
+              <div className="mt-6 space-y-4">
+                {visionItems.map((item) => (
+                  <div key={item} className="flex items-start gap-3">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-yellow-500" />
+                    <span className="section-copy text-slate-700">{item}</span>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm lg:p-8">
-              <span className="text-sm font-medium text-yellow-600">
+              <span className="section-kicker text-yellow-600">
                 Mission
               </span>
 
-              <h3 className="mt-3 text-2xl font-bold text-slate-900 lg:text-[1.7rem]">
+              <h3 className="card-title mt-3">
                 Misi
               </h3>
 
               <div className="mt-4 space-y-3">
                 {missionItems.map((item) => (
-                  <div key={item} className="flex gap-3 text-base text-slate-600 md:text-lg">
+                  <div key={item} className="flex gap-3 section-copy text-slate-600">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-yellow-500" />
                     <span>{item}</span>
                   </div>
@@ -142,11 +153,11 @@ export default function AboutPage() {
       <section className="flex min-h-screen items-center bg-white py-14 md:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
           <div className="text-center">
-            <span className="text-sm font-semibold uppercase tracking-wider text-yellow-600">
+            <span className="section-kicker">
               Core Values
             </span>
 
-            <h2 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl lg:text-[2.6rem]">
+            <h2 className="section-title mt-3">
               5 Unsur Penting Perusahaan
             </h2>
           </div>
@@ -161,11 +172,11 @@ export default function AboutPage() {
                   {String(index + 1).padStart(2, "0")}
                 </div>
 
-                <h3 className="mt-5 text-lg font-bold text-slate-900 lg:text-xl">
+                <h3 className="card-title mt-5">
                   {item.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                <p className="card-copy mt-3">
                   {item.description}
                 </p>
               </div>
@@ -184,26 +195,26 @@ export default function AboutPage() {
                   index % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
                 }`}
               >
-                <div className="relative h-72 overflow-hidden rounded-2xl border border-gray-200 shadow-lg sm:h-80 md:h-[380px] lg:h-[450px] lg:rounded-3xl">
+                <div className="relative aspect-video overflow-hidden rounded-2xl border border-gray-200 shadow-lg lg:rounded-3xl">
                   <Image
                     src={area.image}
                     alt={area.title}
                     fill
                     className="object-cover"
-                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    sizes="100vw"
                   />
                 </div>
 
                 <div>
-                  <span className="font-semibold uppercase tracking-wider text-yellow-600">
+                  <span className="section-kicker">
                     {area.label}
                   </span>
 
-                  <h3 className="mt-4 text-3xl font-bold text-slate-900 sm:text-4xl">
+                  <h3 className="section-title mt-4">
                     {area.title}
                   </h3>
 
-                  <p className="mt-5 text-base leading-relaxed text-slate-600 lg:text-lg">
+                  <p className="section-copy mt-5">
                     {area.description}
                   </p>
                 </div>

@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import Navbar from '@/components/navbar';
 import Footer from '@/components/footer';
+import ScrollToTop from '@/components/scroll-to-top';
 
 const geist = Geist({ subsets: ["latin"], variable: '--font-geist-sans' });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: '--font-geist-mono' });
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
     <html lang="en" className="bg-white">
       <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased bg-white`}>
         <Navbar />
+        <ScrollToTop />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
         <Footer />

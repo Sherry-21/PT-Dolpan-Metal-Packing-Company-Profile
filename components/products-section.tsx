@@ -1,38 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useRouter } from 'next/navigation';
+import { products } from '@/lib/constants';
 
 export default function ProductsSection() {
-  const products = [
-    {
-      id: 1,
-      name: 'Kaleng biskuit bulat',
-      description: 'Kaleng biskuit bentuk bulat',
-      price: 'Customizable',
-      image: '/image/kaleng bulat.png',
-    },
-    {
-      id: 2,
-      name: 'Kaleng biskuit kotak',
-      description: 'Kaleng Biskuit bentuk kotak',
-      price: 'Customizable',
-      image: '/image/kaleng pesergi panjang.png',
-    },
-    {
-      id: 3,
-      name: 'Kotak Kaleng kue',
-      description: 'Kaleng kue dengan ukuran silinder',
-      price: 'Customizable',
-      image: '/image/kaleng silinder.png',
-    },
-    {
-      id: 4,
-      name: 'Kotak kaleng bulat',
-      description: 'Kotak kaleng dengan cekungan',
-      price: 'Customizable',
-      image: '/image/kaleng berongga.png',
-    },
-  ];
+  const router = useRouter();
 
   return (
     <section
@@ -44,22 +17,26 @@ export default function ProductsSection() {
           {/* Left Side */}
           <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-2 lg:space-y-8">
             <div className="space-y-4">
-              <span className="text-sm font-semibold tracking-widest text-yellow-600">
+              <span className="section-kicker">
                 KOLEKSI KAMI
               </span>
 
-              <h2 className="text-balance text-3xl font-bold text-gray-900 sm:text-4xl lg:text-5xl mt-4">
+              <h2 className="section-title mt-4 text-balance">
                 Produk Berkualitas
               </h2>
             </div>
 
-            <p className="max-w-3xl text-base leading-relaxed text-gray-600 lg:text-lg">
+            <p className="section-copy max-w-3xl">
               Setiap produk dalam koleksi kami dipilih dan diproduksi dengan cermat untuk
               menghadirkan kualitas terbaik serta desain yang fungsional sesuai kebutuhan
               pelanggan.
             </p>
 
-            <button className="rounded-full bg-yellow-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-yellow-700 md:px-8 md:text-base">
+            <button
+              type="button"
+              onClick={() => router.push('/product')}
+              className="rounded-full bg-yellow-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-yellow-700 md:px-8 md:text-base"
+            >
               Lihat Semua Produk
             </button>
           </div>
@@ -90,22 +67,24 @@ export default function ProductsSection() {
 
                   {/* Overlay */}
                   <div className="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <button className="rounded-full bg-yellow-600 px-6 py-2 font-semibold text-white">
+                    <button 
+                    onClick={() => router.push(`/product/${product.id}`)}
+                    className="rounded-full bg-yellow-600 px-6 py-2 font-semibold text-white">
                       Discover
                     </button>
                   </div>
                 </div>
 
                 {/* Product Info */}
-                <h3 className="mb-2 text-xl font-bold text-gray-900">
+                <h3 className="card-title mb-2">
                   {product.name}
                 </h3>
 
-                <p className="mb-3 text-sm text-gray-600">
+                <p className="card-copy mb-3">
                   {product.description}
                 </p>
 
-                <p className="text-lg font-semibold text-yellow-600">
+                <p className="text-base font-semibold text-yellow-600">
                   {product.price}
                 </p>
               </motion.div>

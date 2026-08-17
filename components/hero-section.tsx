@@ -107,22 +107,8 @@ export default function HeroSection() {
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 overflow-hidden bg-[radial-gradient(circle_at_18%_20%,rgba(234,179,8,0.34),transparent_28%),linear-gradient(135deg,#111827_0%,#020617_52%,#1f2937_100%)] lg:hidden"
-      >
-        <div className="absolute inset-x-[-18%] bottom-[-18%] h-3/5 rotate-[-8deg] bg-[linear-gradient(90deg,rgba(234,179,8,0.94),rgba(202,138,4,0.62),rgba(255,255,255,0.08))] opacity-90" />
-        <div className="absolute bottom-[9%] left-[8%] h-32 w-[76%] rounded-t-3xl border border-white/15 bg-white/10 shadow-2xl backdrop-blur-sm sm:h-40 md:h-48" />
-        <div className="absolute bottom-[18%] left-[14%] grid w-[64%] grid-cols-5 gap-2 sm:gap-3">
-          {Array.from({ length: 10 }).map((_, index) => (
-            <span
-              key={index}
-              className="h-8 rounded-sm bg-slate-950/70 ring-1 ring-white/10 sm:h-10 md:h-12"
-            />
-          ))}
-        </div>
-        <div className="absolute right-[10%] top-[18%] h-24 w-24 rounded-full border border-yellow-300/30 bg-yellow-400/10 blur-[1px] md:h-32 md:w-32" />
-        <div className="absolute left-[9%] top-[28%] h-px w-[82%] bg-white/20" />
-        <div className="absolute left-[9%] top-[34%] h-px w-[64%] bg-yellow-300/30" />
-      </div>
+        className="absolute inset-0 bg-slate-900 lg:hidden"
+      />
 
       {shouldUseVideo && (
         <video
@@ -150,15 +136,15 @@ export default function HeroSection() {
             : 'opacity-100 scale-100'
         }`}
       >
-        <h1 className="mb-5 max-w-5xl text-3xl font-bold leading-tight text-white text-balance sm:text-4xl md:mb-6 md:text-5xl lg:text-6xl">
+        <h1 className="page-hero-title mb-5 max-w-5xl text-white md:mb-6">
           PT DOLPAN METAL PACKING INDONESIA
         </h1>
 
-        <p className="mb-8 max-w-xl text-base leading-relaxed text-gray-100 text-balance sm:text-lg md:mb-10 md:text-xl lg:mb-12 lg:text-2xl">
+        <p className="page-hero-copy mb-8 max-w-xl text-balance md:mb-10 lg:mb-12">
           Penyedia solusi untuk kemasan berbahan logam
         </p>
 
-        <button className="rounded-full bg-yellow-600 px-6 py-3 text-base font-semibold text-white transition hover:bg-yellow-700 md:px-8 md:py-4 md:text-lg">
+        <button className="rounded-full bg-yellow-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-yellow-700 md:px-8 md:py-4">
           Mulai dari sini
         </button>
       </div>
