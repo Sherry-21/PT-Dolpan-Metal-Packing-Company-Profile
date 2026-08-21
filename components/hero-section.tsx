@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import LoadingScreen from '@/components/loading-screen';
 
 export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -151,17 +152,7 @@ export default function HeroSection() {
       className="relative h-svh min-h-140 w-full overflow-hidden md:h-svh md:min-h-160 lg:h-[118vh]"
     >
       {!isVideoReady && shouldUseVideo && (
-        <div className="fixed inset-0 z-9999 flex items-center justify-center bg-white px-6">
-          <div className="w-full max-w-sm text-center text-slate-900">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-slate-200 bg-slate-50">
-              <div className="h-7 w-7 animate-spin rounded-full border-2 border-slate-200 border-t-slate-900" />
-            </div>
-
-            <p className="mt-5 text-sm text-slate-600">
-              Please wait while loading the content
-            </p>
-          </div>
-        </div>
+        <LoadingScreen show={!isVideoReady && shouldUseVideo} autoHide={false} />
       )}
 
       <div

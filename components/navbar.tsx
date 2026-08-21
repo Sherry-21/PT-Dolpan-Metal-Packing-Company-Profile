@@ -58,18 +58,14 @@ export default function Navbar() {
             ))}
           </div>
 
-          <button
-              type="button"
-              onClick={() =>
-                window.open(
-                  "https://wa.me/6285219990809?text=Halo, saya ingin konsultasi gratis terkait produk kalian",
-                  "_blank"
-                )
-              }
-              className="hidden rounded-2xl bg-yellow-600 px-5 py-2 text-[0.95rem] font-medium text-white transition hover:bg-yellow-700 lg:block"
-            >
-              Konsultasi Gratis
-            </button>
+          <a
+            href="https://wa.me/6285219990809?text=Halo%2C%20saya%20ingin%20konsultasi%20gratis%20terkait%20produk%20kalian"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-2xl bg-yellow-600 px-5 py-2 text-[0.95rem] font-medium text-white transition hover:bg-yellow-700 lg:block"
+          >
+            Konsultasi Gratis
+          </a>
 
           <button
             type="button"
@@ -98,17 +94,14 @@ export default function Navbar() {
               </Link>
             ))}
 
-            <button
-              onClick={() =>
-                window.open(
-                  "https://wa.me/6285219990809?text=Halo, saya ingin konsultasi gratis terkait produk kalian",
-                  "_blank"
-                )
-              }
-              className="mt-3 rounded-full bg-yellow-600 px-5 py-3 text-[0.95rem] font-semibold text-white transition hover:bg-yellow-700"
+            <a
+              href="https://wa.me/6285219990809?text=Halo%2C%20saya%20ingin%20konsultasi%20gratis%20terkait%20produk%20kalian"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex rounded-full bg-yellow-600 px-5 py-3 text-[0.95rem] font-semibold text-white transition hover:bg-yellow-700"
             >
               Konsultasi Gratis
-            </button>
+            </a>
           </div>
         </div>
       </nav>

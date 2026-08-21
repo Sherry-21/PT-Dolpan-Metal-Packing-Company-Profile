@@ -192,17 +192,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
             Hubungi tim kami untuk mendapatkan konsultasi desain, penawaran harga, dan informasi spesifikasi produk.
           </p>
 
-          <button
-            onClick={() =>
-              window.open(
-                "https://wa.me/6285219990809?text=Halo, saya ingin konsultasi gratis terkait produk kalian",
-                "_blank",
-              )
-            }
+          <a
+            href="https://wa.me/6285219990809?text=Halo%2C%20saya%20ingin%20konsultasi%20gratis%20terkait%20produk%20kalian"
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-10 inline-flex rounded-full bg-slate-900 px-8 py-4 text-sm font-semibold text-white transition hover:bg-slate-800"
           >
             Hubungi Kami
-          </button>
+          </a>
         </div>
       </section>
     </main>
