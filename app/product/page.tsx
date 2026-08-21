@@ -1,57 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-
-const portfolioItems = [
-  {
-    id: 1,
-    name: "Kaleng Biskuit Bulat",
-    image: "/image/kaleng bulat.png",
-    description:
-      "Kaleng biskuit berbentuk bulat dengan tampilan rapi, cocok untuk kemasan kue, hamper, dan kebutuhan brand musiman.",
-  },
-  {
-    id: 2,
-    name: "Kaleng Kotak",
-    image: "/image/kaleng pesergi panjang.png",
-    description:
-      "Kaleng berbentuk kotak dengan desain modern dan kapasitas lebih besar, ideal untuk kemasan makanan, hadiah, serta produk premium.",
-  },
-  {
-    id: 3,
-    name: "Kaleng Tabung",
-    image: "/image/kaleng silinder.png",
-    description:
-      "Kaleng berbentuk tabung dengan desain elegan, cocok untuk kemasan teh, kopi, biskuit, permen, serta berbagai produk premium.",
-  },
-  {
-    id: 4,
-    name: "Ember Bulat",
-    image: "/image/kaleng_cat.png",
-    description:
-      "Ember bulat dengan desain yang premium, terdapat ruang yang luas untuk mempromosikan merek serta informasi tentang produk.",
-  },
-  {
-    id: 5,
-    name: "Kaleng Berbentuk Kerbau",
-    image: "/image/kaleng_lucu.png",
-    description:
-      "Kaleng berbentuk kerbau dengan desain yang kokoh dan unik, memberikan ruang yang optimal untuk menampilkan identitas merek serta informasi produk secara menarik.",
-  },
-  {
-    id: 6,
-    name: "Kotak Kaleng Kecil",
-    image: "/image/kotak_kaleng_kecil.png",
-    description:
-      "Kotak kaleng berukuran kecil dengan desain yang praktis dan menarik, cocok digunakan sebagai wadah produk sekaligus media untuk menampilkan identitas merek secara elegan.",
-  },
-  {
-    id: 7,
-    name: "Kotak Kaleng Berongga",
-    image: "/image/kaleng berongga.png",
-    description:
-      "Kotak kaleng dengan rongga untuk menyimpan kue, dapat digunakan kembali untuk menyimpan kacang kering, buah kering, sereal, atau berbagai kebutuhan rumah tangga.",
-  },
-];
+import { portfolioItems } from "@/lib/constants";
 
 export default function ProductsPage() {
   return (
@@ -68,7 +19,8 @@ export default function ProductsPage() {
 
           <p className="page-hero-copy mx-auto mt-6 max-w-3xl">
             Jelajahi portofolio produk dan karya pilihan kami yang dibuat untuk
-            menunjukkan kualitas, keandalan, dan nilai di berbagai kebutuhan klien.
+            menunjukkan kualitas, keandalan, dan nilai di berbagai kebutuhan
+            klien.
           </p>
         </div>
       </section>
@@ -146,19 +98,26 @@ export default function ProductsPage() {
 
       <section className="bg-yellow-500 py-18 md:py-22 lg:py-24">
         <div className="mx-auto max-w-5xl px-5 text-center md:px-8">
-          <h2 className="section-title text-slate-900">Butuh Informasi Lebih Lanjut?</h2>
+          <h2 className="section-title text-slate-900">
+            Butuh Informasi Lebih Lanjut?
+          </h2>
 
           <p className="cta-copy mt-6">
             Hubungi tim kami untuk mengetahui lebih lanjut tentang portofolio
             dan dukungan produk kami.
           </p>
 
-          <Link
-            href="/transactionFlow"
+          <button
+            onClick={() =>
+              window.open(
+                "https://wa.me/6285219990809?text=Halo, saya ingin konsultasi gratis terkait produk kalian",
+                "_blank",
+              )
+            }
             className="mt-10 inline-flex rounded-full bg-slate-900 px-8 py-4 text-sm font-semibold text-white transition hover:bg-slate-800"
           >
             Hubungi Kami
-           </Link>
+          </button>
         </div>
       </section>
     </main>

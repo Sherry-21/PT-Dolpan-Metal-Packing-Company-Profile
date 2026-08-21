@@ -1,85 +1,21 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { ArcherContainer, ArcherElement } from 'react-archer';
-
-const steps = [
-  {
-    id: 'step-1',
-    step: '01',
-    title: 'Konsultasi Awal',
-    description:
-      'Customer menghubungi tim kami untuk membahas kebutuhan produk, ukuran, jumlah, dan arah desain yang diinginkan.',
-  },
-  {
-    id: 'step-2',
-    step: '02',
-    title: 'Customer Kirim Desain',
-    description:
-      'Customer mengirim file desain atau referensi visual agar tim kami dapat menyesuaikan kebutuhan produksi dengan lebih akurat.',
-  },
-  {
-    id: 'step-3',
-    step: '03',
-    title: 'Review Desain',
-    description:
-      'Tim kami memeriksa desain, warna, layout, dan detail teknis supaya hasil cetak tetap rapi dan sesuai standar produksi.',
-  },
-  {
-    id: 'step-4',
-    step: '04',
-    title: 'Cetak Sesuai Desain',
-    description:
-      'Proses produksi awal dilakukan berdasarkan desain yang sudah disepakati agar bentuk visualnya sesuai dengan permintaan customer.',
-  },
-  {
-    id: 'step-5',
-    step: '05',
-    title: 'Kirim Sample',
-    description:
-      'Sample dikirim sesuai desain untuk memastikan tampilan, warna, dan hasil akhir sudah sesuai harapan sebelum masuk tahap lanjut.',
-  },
-  {
-    id: 'step-6',
-    step: '06',
-    title: 'Penentuan Harga',
-    description:
-      'Setelah sample disetujui, tim kami menentukan harga final berdasarkan spesifikasi produk, jumlah pesanan, dan detail produksi.',
-  },
-  {
-    id: 'step-7',
-    step: '07',
-    title: 'Deal',
-    description:
-      'Customer dan tim kami menyepakati harga, spesifikasi, serta jadwal pengerjaan sebagai dasar untuk lanjut ke tahap kerja sama.',
-  },
-  {
-    id: 'step-8',
-    step: '08',
-    title: 'Kontrak Kerja Sama',
-    description:
-      'Kami menyiapkan kontrak kerja sama agar seluruh detail order, tanggung jawab, dan alur pengerjaan tercatat dengan jelas.',
-  },
-  {
-    id: 'step-9',
-    step: '09',
-    title: 'Pembayaran & Pengiriman',
-    description:
-      'Setelah pembayaran diterima, order diproses dan dikirim ke customer sesuai jadwal yang sudah disepakati bersama.',
-  },
-] as const;
+import { useEffect, useState } from "react";
+import { ArcherContainer, ArcherElement } from "react-archer";
+import { transactionFlowSteps } from "@/lib/constants";
+import Link from "next/link";
 
 export default function TransactionFlowPage() {
   const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(min-width: 1024px)');
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
     const updateMatch = () => setIsDesktop(mediaQuery.matches);
 
     updateMatch();
-    mediaQuery.addEventListener('change', updateMatch);
+    mediaQuery.addEventListener("change", updateMatch);
 
-    return () => mediaQuery.removeEventListener('change', updateMatch);
+    return () => mediaQuery.removeEventListener("change", updateMatch);
   }, []);
 
   return (
@@ -96,7 +32,8 @@ export default function TransactionFlowPage() {
 
           <p className="page-hero-copy mx-auto mt-6 max-w-3xl">
             Kami membuat alur transaksi yang jelas, rapi, dan mudah diikuti
-            supaya proses kerja sama berjalan lancar dari konsultasi sampai pengiriman.
+            supaya proses kerja sama berjalan lancar dari konsultasi sampai
+            pengiriman.
           </p>
         </div>
       </section>
@@ -120,39 +57,42 @@ export default function TransactionFlowPage() {
             strokeColor="#eab308"
             strokeWidth={2.5}
             noCurves={false}
-            svgContainerStyle={{ overflow: 'visible' }}
+            svgContainerStyle={{ overflow: "visible" }}
           >
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-x-20 lg:gap-y-14">
-              {steps.map((step, index) => {
+              {transactionFlowSteps.map((step, index) => {
                 const isLeft = index % 2 === 0;
-                const isLast = index === steps.length - 1;
-                const relation =
-                  !isLast
-                    ? [
-                        {
-                          targetId: steps[index + 1].id,
-                          sourceAnchor: isDesktop
-                            ? (isLeft ? ('right' as const) : ('bottom' as const))
-                            : ('bottom' as const),
-                          targetAnchor: isDesktop
-                            ? (isLeft ? ('left' as const) : ('right' as const))
-                            : ('top' as const),
-                          style: {
-                            strokeColor: '#eab308',
-                            strokeWidth: 2.5,
-                            strokeDasharray: '0',
-                          },
+                const isLast = index === transactionFlowSteps.length - 1;
+                const relation = !isLast
+                  ? [
+                      {
+                        targetId: transactionFlowSteps[index + 1].id,
+                        sourceAnchor: isDesktop
+                          ? isLeft
+                            ? ("right" as const)
+                            : ("bottom" as const)
+                          : ("bottom" as const),
+                        targetAnchor: isDesktop
+                          ? isLeft
+                            ? ("left" as const)
+                            : ("right" as const)
+                          : ("top" as const),
+                        style: {
+                          strokeColor: "#eab308",
+                          strokeWidth: 2.5,
+                          strokeDasharray: "0",
                         },
-                      ]
-                    : [];
+                      },
+                    ]
+                  : [];
 
                 return (
                   <div
                     key={step.id}
                     className={`relative lg:col-span-1 ${
                       isLeft
-                        ? 'lg:justify-self-start'
-                        : 'lg:justify-self-end lg:mt-16'
+                        ? "lg:justify-self-start"
+                        : "lg:justify-self-end lg:mt-16"
                     }`}
                   >
                     <ArcherElement id={step.id} relations={relation}>
@@ -188,10 +128,19 @@ export default function TransactionFlowPage() {
           </h2>
 
           <p className="cta-copy mt-6">
-            Hubungi tim kami untuk mulai konsultasi dan membahas kebutuhan produk kamu.
+            Hubungi tim kami untuk mulai konsultasi dan membahas kebutuhan
+            produk kamu.
           </p>
 
-          <button className="mt-10 rounded-full bg-slate-900 px-8 py-4 text-sm font-semibold text-white transition hover:bg-slate-800">
+          <button
+            onClick={() =>
+              window.open(
+                "https://wa.me/6285219990809?text=Halo, saya ingin konsultasi gratis terkait produk kalian",
+                "_blank",
+              )
+            }
+            className="mt-10 inline-flex rounded-full bg-slate-900 px-8 py-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+          >
             Hubungi Kami
           </button>
         </div>

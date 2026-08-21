@@ -3,15 +3,11 @@ export default function ContactSection() {
     <section id="contact" className="bg-white px-5 py-18 md:px-8 md:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 text-center md:mb-16">
-          <span className="section-kicker">
-            KUNJUNGI KAMI
-          </span>
-          <h2 className="section-title mb-5 mt-4 md:mb-6">
-            Lokasi Kami
-          </h2>
+          <span className="section-kicker">KUNJUNGI KAMI</span>
+          <h2 className="section-title mb-5 mt-4 md:mb-6">Lokasi Kami</h2>
           <p className="section-copy mx-auto max-w-2xl">
-            Berlokasi di jantung kota, kami mengundang Anda untuk mengunjungi dan
-            melihat langsung koleksi kami.
+            Berlokasi di jantung kota, kami mengundang Anda untuk mengunjungi
+            dan melihat langsung koleksi kami.
           </p>
         </div>
 
@@ -27,20 +23,26 @@ export default function ContactSection() {
                     ALAMAT
                   </p>
                   <p className="card-copy text-gray-700">
-                    Kawasan JIPS industrial Blok V5A-B Wonokerto, Jl. Raya Semarang - Demak No. km 14, RW. 7, Kec. Karangtengah, Kabupaten Demak, Jawa Tengah, 59561
+                    Kawasan JIPS industrial Blok V5A-B Wonokerto, Jl. Raya
+                    Semarang - Demak No. km 14, RW. 7, Kec. Karangtengah,
+                    Kabupaten Demak, Jawa Tengah, 59561
                   </p>
                 </div>
                 <div>
                   <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-600">
                     TELEPON
                   </p>
-                  <p className="card-copy text-gray-700">(62) 811 - 2940 - 6668</p>
+                  <p className="card-copy text-gray-700">
+                    (62) 852 - 1999 - 0809
+                  </p>
                 </div>
                 <div>
                   <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-600">
                     EMAIL
                   </p>
-                  <p className="card-copy break-words text-gray-700">292283781@qq.com</p>
+                  <p className="card-copy wrap-break-word text-gray-700">
+                    marketing.ptdolpan@gmail.com
+                  </p>
                 </div>
                 <div>
                   <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-600">
@@ -49,13 +51,9 @@ export default function ContactSection() {
                   <div className="grid grid-cols-[130px_12px_1fr] gap-y-1 card-copy text-gray-700">
                     <span>Senin - Jumat</span>
                     <span>:</span>
-                    <span>10am - 6pm</span>
+                    <span>08:00 - 17:00</span>
 
-                    <span>Sabtu</span>
-                    <span>:</span>
-                    <span>11am - 5pm</span>
-
-                    <span>Minggu</span>
+                    <span>Sabtu - Minggu</span>
                     <span>:</span>
                     <span>Closed</span>
                   </div>
@@ -64,7 +62,7 @@ export default function ContactSection() {
             </div>
           </div>
 
-          <div className="min-h-[28rem] overflow-hidden rounded-lg shadow-lg md:min-h-[34rem]">
+          <div className="min-h-112 overflow-hidden rounded-lg shadow-lg md:min-h-136">
             <iframe
               className="gmap_iframe"
               src="https://www.google.com/maps?q=pt+dolpan+metal+packing&z=14&t=m&hl=en&output=embed"

@@ -1,7 +1,7 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { Facebook, Instagram, Twitter, Linkedin } from 'lucide-react';
-import { navLinks, products } from '@/lib/constants';
+import Image from "next/image";
+import Link from "next/link";
+import { Facebook, Instagram, Twitter, Linkedin } from "lucide-react";
+import { navLinks, products } from "@/lib/constants";
 
 export default function Footer() {
   return (
@@ -17,29 +17,46 @@ export default function Footer() {
                 height={34}
                 className="h-8 w-8 object-contain"
               />
-              <h3 className="text-xl font-bold tracking-tight text-white">PT. Dolpan Indonesia</h3>
+              <h3 className="text-xl font-bold tracking-tight text-white">
+                PT. Dolpan Indonesia
+              </h3>
             </div>
             <p className="text-sm leading-relaxed text-gray-300">
-              Perusahaan manufaktur yang bergerak di bidang produksi kemasan logam custom berkualitas.
+              Perusahaan manufaktur yang bergerak di bidang produksi kemasan
+              logam custom berkualitas.
             </p>
             <div className="mt-6 flex gap-4">
-              <a href="#" className="rounded-full bg-yellow-600 p-2 transition hover:bg-yellow-700">
+              <a
+                href="#"
+                className="rounded-full bg-yellow-600 p-2 transition hover:bg-yellow-700"
+              >
                 <Facebook size={18} />
               </a>
-              <a href="#" className="rounded-full bg-yellow-600 p-2 transition hover:bg-yellow-700">
+              <a
+                href="#"
+                className="rounded-full bg-yellow-600 p-2 transition hover:bg-yellow-700"
+              >
                 <Instagram size={18} />
               </a>
-              <a href="#" className="rounded-full bg-yellow-600 p-2 transition hover:bg-yellow-700">
+              <a
+                href="#"
+                className="rounded-full bg-yellow-600 p-2 transition hover:bg-yellow-700"
+              >
                 <Twitter size={18} />
               </a>
-              <a href="#" className="rounded-full bg-yellow-600 p-2 transition hover:bg-yellow-700">
+              <a
+                href="#"
+                className="rounded-full bg-yellow-600 p-2 transition hover:bg-yellow-700"
+              >
                 <Linkedin size={18} />
               </a>
             </div>
           </div>
 
           <div>
-            <h4 className="mb-4 text-base font-semibold text-white">Navigasi</h4>
+            <h4 className="mb-4 text-base font-semibold text-white">
+              Navigasi
+            </h4>
 
             <ul className="space-y-2 text-sm">
               {navLinks.map((link) => (
@@ -54,7 +71,7 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          
+
           <div>
             <h4 className="mb-4 text-base font-semibold text-white">Koleksi</h4>
 
@@ -73,14 +90,18 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-4 text-base font-semibold text-white">Kontak Dolpan</h4>
+            <h4 className="mb-4 text-base font-semibold text-white">
+              Kontak Dolpan
+            </h4>
             <div className="grid gap-3 text-sm text-gray-300 sm:grid-cols-2">
               <div className="rounded-xl border border-gray-700/60 bg-white/5 p-4 sm:col-span-2">
                 <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-yellow-500">
                   Alamat
                 </span>
                 <p className="leading-relaxed">
-                  Kawasan JIPS industrial Blok V5A-B Wonokerto, Jl. Raya Semarang - Demak No. km 14, RW. 7, Kec. Karangtengah, Kabupaten Demak, Jawa Tengah, 59561
+                  Kawasan JIPS industrial Blok V5A-B Wonokerto, Jl. Raya
+                  Semarang - Demak No. km 14, RW. 7, Kec. Karangtengah,
+                  Kabupaten Demak, Jawa Tengah, 59561
                 </p>
               </div>
 
@@ -88,14 +109,16 @@ export default function Footer() {
                 <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-yellow-500">
                   Telepon
                 </span>
-                <p className="leading-relaxed">(62) 811 - 2940 - 6668</p>
+                <p className="leading-relaxed">(62) 852 - 1999 - 0809</p>
               </div>
 
               <div className="rounded-xl border border-gray-700/60 bg-white/5 p-4">
                 <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-yellow-500">
                   Email
                 </span>
-                <p className="wrap-break-word leading-relaxed">292283781@qq.com</p>
+                <p className="wrap-break-word leading-relaxed">
+                  marketing.ptdolpan@gmail.com
+                </p>
               </div>
             </div>
           </div>
