@@ -104,7 +104,7 @@ export default function AboutPage() {
             </h2>
 
             <p className="section-copy mx-auto mt-5 max-w-3xl">
-              Mencetak kemasan logam berkualitas tinggi, Menjalin hubungan kerjsama secara global, menjaga kualitas nilai produksi, pengembangan instri ramah lingkungan, mendorong pelanggan untuk mengembangkan merek sehingga tercipta kerjasama yang saling menguntungkan antara kedua belah pihak dan atau win-win solution.
+              Mencetak kemasan logam berkualitas tinggi, Menjalin hubungan kerjasama secara global, menjaga kualitas nilai produksi, pengembangan industri ramah lingkungan, mendorong pelanggan untuk mengembangkan merek sehingga tercipta kerjasama yang saling menguntungkan antara kedua belah pihak dan atau win-win solution.
             </p>
           </div>
 
