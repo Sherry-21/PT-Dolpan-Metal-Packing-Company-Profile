@@ -55,7 +55,7 @@ export default function ContactSection() {
 
                     <span>Sabtu - Minggu</span>
                     <span>:</span>
-                    <span>Closed</span>
+                    <span>Tutup</span>
                   </div>
                 </div>
               </div>

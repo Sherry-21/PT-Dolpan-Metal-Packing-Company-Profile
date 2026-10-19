@@ -25,32 +25,6 @@ export default function Footer() {
               Perusahaan manufaktur yang bergerak di bidang produksi kemasan
               logam custom berkualitas.
             </p>
-            <div className="mt-6 flex gap-4">
-              <a
-                href="#"
-                className="rounded-full bg-yellow-600 p-2 transition hover:bg-yellow-700"
-              >
-                <Facebook size={18} />
-              </a>
-              <a
-                href="#"
-                className="rounded-full bg-yellow-600 p-2 transition hover:bg-yellow-700"
-              >
-                <Instagram size={18} />
-              </a>
-              <a
-                href="#"
-                className="rounded-full bg-yellow-600 p-2 transition hover:bg-yellow-700"
-              >
-                <Twitter size={18} />
-              </a>
-              <a
-                href="#"
-                className="rounded-full bg-yellow-600 p-2 transition hover:bg-yellow-700"
-              >
-                <Linkedin size={18} />
-              </a>
-            </div>
           </div>
 
           <div>

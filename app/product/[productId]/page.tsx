@@ -1,16 +1,51 @@
-"use client";
-  
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { notFound } from "next/navigation";
 import { products } from "@/lib/constants";
+import DownloadPdfButton from "@/components/download-pdf-button";
 
 type PageProps = {
   params: Promise<{
     productId: string;
   }>;
 };
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { productId } = await params;
+  const product = products.find((item) => String(item.id) === productId);
+
+  if (!product) {
+    return {
+      title: "Produk Tidak Ditemukan",
+      description: "Halaman produk yang Anda cari tidak dapat ditemukan.",
+    };
+  }
+
+  const description =
+    product.description ||
+    "Spesifikasi dan detail kemasan kaleng dari PT Dolpan Metal Packing Indonesia.";
+
+  return {
+    title: `${product.name} - Kemasan Logam`,
+    description,
+    openGraph: {
+      title: `${product.name} | PT Dolpan Metal Packing Indonesia`,
+      description,
+      images: product.image
+        ? [
+            {
+              url: product.image,
+              alt: product.name,
+            },
+          ]
+        : [],
+    },
+  };
+}
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const { productId } = await params;
@@ -36,21 +71,27 @@ export default async function ProductDetailPage({ params }: PageProps) {
     <main className="bg-white">
       <section className="bg-slate-900 py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <Link
-            href="/product"
-            className="inline-flex items-center text-sm text-yellow-400 transition hover:text-yellow-300"
-          >
-            Back to Products
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href="/product"
+              className="inline-flex items-center text-sm text-yellow-400 transition hover:text-yellow-300"
+            >
+              Kembali ke produk
+            </Link>
+
+            <DownloadPdfButton
+              productName={product.name}
+              pdfUrl={product.pdfUrl}
+              variant="hero"
+            />
+          </div>
 
           <div className="mt-8">
             <span className="inline-block rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-2 text-sm font-medium text-yellow-400">
               {product.category}
             </span>
 
-            <h1 className="page-hero-title mt-6 text-white">
-              {product.name}
-            </h1>
+            <h1 className="page-hero-title mt-6 text-white">{product.name}</h1>
 
             <p className="page-hero-copy mt-6 max-w-3xl">
               {product.description}
@@ -76,11 +117,11 @@ export default async function ProductDetailPage({ params }: PageProps) {
             <div>
               <span className="section-kicker">Deskripsi Produk </span>
 
-              <h2 className="section-title mt-4">Dirancang untuk Kemasan Kustom</h2>
+              <h2 className="section-title mt-4">
+                Dirancang untuk Kemasan Kustom
+              </h2>
 
-              <p className="section-copy mt-6">
-                {product.overview}
-              </p>
+              <p className="section-copy mt-6">{product.overview}</p>
 
               <div className="mt-10 space-y-4">
                 {product.no_custom_text.map((item) => (
@@ -108,9 +149,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
                 <p className="section-copy mt-6">
                   Produk ini dapat disesuaikan dengan desain, pilihan warna,
-                  penempatan logo, dan jenis finishing sesuai kebutuhan Anda. Sangat
-                  cocok digunakan untuk kampanye musiman, kemasan ritel, hampers,
-                  serta penyajian produk premium.
+                  penempatan logo, dan jenis finishing sesuai kebutuhan Anda.
+                  Sangat cocok digunakan untuk kampanye musiman, kemasan ritel,
+                  hampers, serta penyajian produk premium.
                 </p>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -149,9 +190,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
       <section className={specsSectionClass}>
         <div className="mx-auto max-w-5xl px-5 md:px-8">
           <div className="text-center">
-            <span className="section-kicker">Specifications</span>
+            <span className="section-kicker">Spesifikasi</span>
 
-            <h2 className="section-title mt-4">Technical Information</h2>
+            <h2 className="section-title mt-4">Informasi Teknis</h2>
           </div>
 
           <div className={tableWrapClass}>
@@ -169,7 +210,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
                 <tr className="border-b">
                   <td className={tableCellClass}>Ukuran</td>
-                  <td className="p-5"><b>Dapat dikustomisasi</b></td>
+                  <td className="p-5">
+                    <b>Dapat dikustomisasi</b>
+                  </td>
                 </tr>
 
                 <tr>
@@ -189,7 +232,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
           </h2>
 
           <p className="cta-copy mt-6">
-            Hubungi tim kami untuk mendapatkan konsultasi desain, penawaran harga, dan informasi spesifikasi produk.
+            Hubungi tim kami untuk mendapatkan konsultasi desain, penawaran
+            harga, dan informasi spesifikasi produk.
           </p>
 
           <a

@@ -1,8 +1,18 @@
-"use client";
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { portfolioItems } from "@/lib/constants";
+
+export const metadata: Metadata = {
+  title: "Portofolio Produk",
+  description:
+    "Jelajahi galeri portofolio produk kemasan kaleng dan kemasan logam pilihan dari PT Dolpan Metal Packing Indonesia dengan standar kualitas presisi tinggi.",
+  openGraph: {
+    title: "Portofolio Produk | PT Dolpan Metal Packing Indonesia",
+    description:
+      "Koleksi produk dan hasil karya kemasan logam terbaik untuk berbagai kebutuhan industri dan brand Anda.",
+  },
+};
 
 export default function ProductsPage() {
   return (

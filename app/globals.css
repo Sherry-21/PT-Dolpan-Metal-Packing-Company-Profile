@@ -119,4 +119,14 @@
     line-height: 1.75;
     color: #1f2937;
   }
+
+  /* Sembunyikan scrollbar tetapi tetap bisa di-scroll */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
+

@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { navLinks } from '@/lib/constants';
 
+import ConsultationModal from '@/components/consultation-modal';
+
 export default function Navbar() {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -58,18 +60,20 @@ export default function Navbar() {
             ))}
           </div>
 
-          <a
-            href="https://wa.me/6285219990809?text=Halo%2C%20saya%20ingin%20konsultasi%20gratis%20terkait%20produk%20kalian"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden rounded-2xl bg-yellow-600 px-5 py-2 text-[0.95rem] font-medium text-white transition hover:bg-yellow-700 lg:block"
-          >
-            Konsultasi Gratis
-          </a>
+          <div className="hidden lg:block">
+            <ConsultationModal>
+              <button
+                type="button"
+                className="rounded-2xl bg-yellow-600 px-5 py-2 text-[0.95rem] font-medium text-white transition hover:bg-yellow-700 cursor-pointer"
+              >
+                Konsultasi Gratis
+              </button>
+            </ConsultationModal>
+          </div>
 
-          <button
+          <button 
             type="button"
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={isMenuOpen ? 'Tutup menu' : 'Buka menu'}
             onClick={() => setIsMenuOpen((current) => !current)}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-800 transition hover:border-yellow-500 hover:text-yellow-600 lg:hidden"
           >
@@ -94,14 +98,16 @@ export default function Navbar() {
               </Link>
             ))}
 
-            <a
-              href="https://wa.me/6285219990809?text=Halo%2C%20saya%20ingin%20konsultasi%20gratis%20terkait%20produk%20kalian"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex rounded-full bg-yellow-600 px-5 py-3 text-[0.95rem] font-semibold text-white transition hover:bg-yellow-700"
-            >
-              Konsultasi Gratis
-            </a>
+            <div className="mt-3" onClick={() => setIsMenuOpen(false)}>
+              <ConsultationModal>
+                <button
+                  type="button"
+                  className="w-full rounded-full bg-yellow-600 px-5 py-3 text-[0.95rem] font-semibold text-white transition hover:bg-yellow-700 cursor-pointer"
+                >
+                  Konsultasi Gratis
+                </button>
+              </ConsultationModal>
+            </div>
           </div>
         </div>
       </nav>

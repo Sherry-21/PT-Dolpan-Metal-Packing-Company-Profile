@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { ArcherContainer, ArcherElement } from "react-archer";
 import { transactionFlowSteps } from "@/lib/constants";
-import Link from "next/link";
 
 export default function TransactionFlowPage() {
   const [isDesktop, setIsDesktop] = useState(false);

@@ -69,7 +69,7 @@ export default function ProductsSection() {
                       onClick={() => router.push(`/product/${product.id}`)}
                       className="rounded-full bg-yellow-600 px-6 py-2 font-semibold text-white"
                     >
-                      Discover
+                      Lihat Detail
                     </button>
                   </div>
                 </div>
