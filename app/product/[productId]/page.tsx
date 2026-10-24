@@ -12,6 +12,12 @@ type PageProps = {
   }>;
 };
 
+export async function generateStaticParams() {
+  return products.map((product) => ({
+    productId: String(product.id),
+  }));
+}
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
@@ -32,6 +38,9 @@ export async function generateMetadata({
   return {
     title: `${product.name} - Kemasan Logam`,
     description,
+    alternates: {
+      canonical: `/product/${productId}`,
+    },
     openGraph: {
       title: `${product.name} | PT Dolpan Metal Packing Indonesia`,
       description,
@@ -55,6 +64,58 @@ export default async function ProductDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ptdolpan.com";
+
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    image: product.image ? [`${siteUrl}${product.image}`] : [],
+    description: product.description,
+    category: product.category,
+    brand: {
+      "@type": "Brand",
+      name: "PT Dolpan Metal Packing Indonesia",
+    },
+    manufacturer: {
+      "@type": "Organization",
+      name: "PT Dolpan Metal Packing Indonesia",
+    },
+    material: product.material,
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      priceCurrency: "IDR",
+      price: "0",
+      url: `${siteUrl}/product/${product.id}`,
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Beranda",
+        item: siteUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Produk",
+        item: `${siteUrl}/product`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: product.name,
+        item: `${siteUrl}/product/${product.id}`,
+      },
+    ],
+  };
+
   const specsSectionClass = product.customized
     ? "py-18 md:py-22 lg:py-24"
     : "bg-gray-50 py-18 md:py-22 lg:py-24";
@@ -69,6 +130,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   return (
     <main className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="bg-slate-900 py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">

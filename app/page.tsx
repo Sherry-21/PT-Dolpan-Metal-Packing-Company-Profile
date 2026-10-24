@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Beranda | Solusi Kemasan Logam Berkualitas",
   description:
     "Selamat datang di PT Dolpan Metal Packing Indonesia. Kami menghadirkan solusi kemasan logam inovatif, presisi, dan berkualitas tinggi untuk kebutuhan bisnis dan industri Anda.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "PT Dolpan Metal Packing Indonesia | Solusi Kemasan Logam Berkualitas",
     description:

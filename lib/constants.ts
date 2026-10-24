@@ -9,21 +9,21 @@ export const portfolioItems = [
   {
     id: 1,
     name: "Kaleng Biskuit Bulat",
-    image: "/image/kaleng bulat.png",
+    image: "/image/kaleng-bulat.png",
     description:
       "Kaleng biskuit berbentuk bulat dengan tampilan rapi, cocok untuk kemasan kue, hamper, dan kebutuhan brand musiman.",
   },
   {
     id: 2,
     name: "Kaleng Kotak",
-    image: "/image/kaleng pesergi panjang.png",
+    image: "/image/kaleng-pesergi-panjang.png",
     description:
       "Kaleng berbentuk kotak dengan desain modern dan kapasitas lebih besar, ideal untuk kemasan makanan, hadiah, serta produk premium.",
   },
   {
     id: 3,
     name: "Kaleng Tabung",
-    image: "/image/kaleng silinder.png",
+    image: "/image/kaleng-silinder.png",
     description:
       "Kaleng berbentuk tabung dengan desain elegan, cocok untuk kemasan teh, kopi, biskuit, permen, serta berbagai produk premium.",
   },
@@ -51,7 +51,7 @@ export const portfolioItems = [
   {
     id: 7,
     name: "Kotak Kaleng Berongga",
-    image: "/image/kaleng berongga.png",
+    image: "/image/kaleng-berongga.png",
     description:
       "Kotak kaleng dengan rongga untuk menyimpan kue, dapat digunakan kembali untuk menyimpan kacang kering, buah kering, sereal, atau berbagai kebutuhan rumah tangga.",
   },
@@ -63,28 +63,28 @@ export const products_home = [
     name: "Kaleng biskuit bulat",
     description: "Kaleng biskuit bentuk bulat",
     price: "Dapat Disesuaikan",
-    image: "/image/kaleng bulat.png",
+    image: "/image/kaleng-bulat.png",
   },
   {
     id: 2,
     name: "Kaleng biskuit kotak",
     description: "Kaleng Biskuit bentuk kotak",
     price: "Dapat Disesuaikan",
-    image: "/image/kaleng pesergi panjang.png",
+    image: "/image/kaleng-pesergi-panjang.png",
   },
   {
     id: 3,
     name: "Kotak Kaleng kue",
     description: "Kaleng kue dengan ukuran silinder",
     price: "Dapat Disesuaikan",
-    image: "/image/kaleng silinder.png",
+    image: "/image/kaleng-silinder.png",
   },
   {
     id: 7,
     name: "Kotak kaleng Berongga",
     description: "Kotak kaleng dengan cekungan",
     price: "Dapat Disesuaikan",
-    image: "/image/kaleng berongga.png",
+    image: "/image/kaleng-berongga.png",
   },
 ] as const;
 
@@ -93,9 +93,9 @@ export const products = [
     id: 1,
     name: "Kaleng Biskuit Bulat",
     category: "Kaleng Biskuit Bulat",
-    image: "/image/kaleng bulat.png",
+    image: "/image/kaleng-bulat.png",
     custom_image: "/image/kaleng_bulat_custom.png",
-    pdfUrl: "",
+    pdfUrl: "/document/produk-kaleng-bulat.pdf",
     description:
       "Kaleng biskuit berbentuk bulat dengan tampilan rapi, cocok untuk kemasan kue, hamper, dan kebutuhan brand musiman.",
     overview:
@@ -116,9 +116,9 @@ export const products = [
     id: 2,
     name: "Kaleng Biskuit Kotak",
     category: "Kaleng Biskuit Kotak",
-    image: "/image/kaleng pesergi panjang.png",
+    image: "/image/kaleng-pesergi-panjang.png",
     custom_image: "/image/kaleng_pp_custom.png",
-    pdfUrl: "",
+    pdfUrl: "/document/produk-kaleng-kotak.pdf",
     description:
       "Kaleng biskuit bentuk kotak panjang untuk kemasan yang praktis, mudah disusun, dan nyaman ditampilkan di rak.",
     overview:
@@ -139,7 +139,7 @@ export const products = [
     id: 3,
     name: "Kaleng Biskuit Tabung",
     category: "Kaleng Biskuit Tabung",
-    image: "/image/kaleng silinder.png",
+    image: "/image/kaleng-silinder.png",
     custom_image: "",
     pdfUrl: "",
     description:
@@ -163,7 +163,7 @@ export const products = [
     category: "Ember Bulat",
     image: "/image/kaleng_cat.png",
     custom_image: "/image/kaleng_cat_custom.png",
-    pdfUrl: "",
+    pdfUrl: "/document/produk-round-barrel.pdf",
     description:
       "Ember berbentuk tabung yang praktis dan kokoh, ideal untuk menyimpan makanan kering, hadiah, serta kebutuhan kemasan premium. Tinggi, ketebalan, warna, dan teknik cetak dapat disesuaikan sepenuhnya untuk memenuhi kebutuhan pelanggan",
     overview:
@@ -220,7 +220,7 @@ export const products = [
     id: 7,
     name: "Kaleng Kotak Berongga",
     category: "Kaleng Kotak Berongga",
-    image: "/image/kaleng berongga.png",
+    image: "/image/kaleng-berongga.png",
     custom_image: "",
     pdfUrl: "",
     description:

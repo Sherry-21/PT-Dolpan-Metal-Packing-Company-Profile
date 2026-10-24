@@ -32,17 +32,23 @@ export default function ContactSection() {
                   <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-600">
                     TELEPON
                   </p>
-                  <p className="card-copy text-gray-700">
+                  <a
+                    href="tel:+6285219990809"
+                    className="card-copy text-gray-700 hover:text-yellow-600 transition"
+                  >
                     (62) 852 - 1999 - 0809
-                  </p>
+                  </a>
                 </div>
                 <div>
                   <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-600">
                     EMAIL
                   </p>
-                  <p className="card-copy wrap-break-word text-gray-700">
+                  <a
+                    href="mailto:marketing.ptdolpan@gmail.com"
+                    className="card-copy wrap-break-word text-gray-700 hover:text-yellow-600 transition"
+                  >
                     marketing.ptdolpan@gmail.com
-                  </p>
+                  </a>
                 </div>
                 <div>
                   <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-600">
@@ -64,6 +70,7 @@ export default function ContactSection() {
 
           <div className="min-h-112 overflow-hidden rounded-lg shadow-lg md:min-h-136">
             <iframe
+              title="Peta Lokasi Pabrik PT Dolpan Metal Packing Indonesia"
               className="gmap_iframe"
               src="https://www.google.com/maps?q=pt+dolpan+metal+packing&z=14&t=m&hl=en&output=embed"
               width="100%"

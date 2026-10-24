@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Portofolio Produk",
   description:
     "Jelajahi galeri portofolio produk kemasan kaleng dan kemasan logam pilihan dari PT Dolpan Metal Packing Indonesia dengan standar kualitas presisi tinggi.",
+  alternates: {
+    canonical: "/product",
+  },
   openGraph: {
     title: "Portofolio Produk | PT Dolpan Metal Packing Indonesia",
     description:

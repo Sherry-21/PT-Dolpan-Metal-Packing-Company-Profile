@@ -34,7 +34,11 @@ export default function Navbar() {
         }`}
       >
         <div className="flex items-center justify-between px-4 py-3.5 md:px-6 lg:px-8">
-          <div className="flex items-center gap-2">
+          <Link
+            href="/"
+            className="flex items-center gap-2"
+            aria-label="Beranda PT Dolpan Metal Packing Indonesia"
+          >
             <Image
               src="/image/logo.png"
               alt="PT Dolpan logo"
@@ -43,10 +47,10 @@ export default function Navbar() {
               className="h-7 w-7 object-contain"
               priority
             />
-            <div className="nav-brand text-yellow-600">
+            <span className="nav-brand text-yellow-600">
               PT. Dolpan Indonesia
-            </div>
-          </div>
+            </span>
+          </Link>
 
           <div className="hidden items-center gap-6 lg:flex xl:gap-8">
             {navLinks.map((link) => (

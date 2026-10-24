@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Tentang Kami",
   description:
     "Pelajari profil PT Dolpan Metal Packing Indonesia, visi misi perusahaan, filosofi bisnis, dan komitmen kami dalam memimpin industri kemasan logam berkualitas internasional.",
+  alternates: {
+    canonical: "/about",
+  },
   openGraph: {
     title: "Tentang Kami | PT Dolpan Metal Packing Indonesia",
     description:
