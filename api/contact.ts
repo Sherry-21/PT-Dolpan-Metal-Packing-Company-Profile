@@ -51,20 +51,11 @@ export async function sendContactEmail({
         },
       });
 
-      // Format Message-ID yang valid untuk Google
-      const timestamp = Date.now();
-      const messageId = `<contact-form-${timestamp}@gmail.com>`;
-
       await transporter.sendMail({
-        from: `"Notifikasi Website" <${smtpUser}>`,
+        from: `"Form Website PT Dolpan" <${smtpUser}>`,
         replyTo: `"${fullName}" <${email}>`,
         to: destinationEmail,
-        messageId: messageId,
-        subject: `Pesan Baru Form Website: ${fullName}`,
-        headers: {
-          'Auto-Submitted': 'auto-generated',
-          'X-Auto-Response-Suppress': 'All',
-        },
+        subject: `[Inquiry Baru] Pesan Website dari ${fullName}`,
         text: `Pesan baru dari formulir website:\n\nNama: ${fullName}\nEmail: ${email}\n\nPesan:\n${message}`,
         html: `
           <!DOCTYPE html>
