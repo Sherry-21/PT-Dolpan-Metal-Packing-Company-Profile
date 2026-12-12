@@ -33,7 +33,7 @@ export async function sendContactEmail({
 
     const fullName = [firstName, lastName].filter(Boolean).join(' ');
     const destinationEmail =
-      process.env.CONTACT_EMAIL || 'marketing.ptdolpan@gmail.com';
+      process.env.CONTACT_EMAIL || 'marketingdolpan@gmail.com';
 
     const smtpUser = process.env.SMTP_USER;
     const smtpPass = process.env.SMTP_PASS;
